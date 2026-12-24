@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ultraviolet | Ink-native store of value</title>
+  <meta name="description" content="Ultraviolet is the Ink-native store of value. Mined, not printed.">
+  <meta name="theme-color" content="#120C24">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/newsreader-latin-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/well.js" defer></script>
+</head>
+<body>
+  <div class="page">
+
+    <header class="top">
+      <a class="brand" href="/"><img src="/assets/ultraviolet-logo.svg" alt="Ultraviolet" width="159" height="35"></a>
+      <div class="chain"><span>Built on</span><img src="/assets/ink-logo.svg" alt="Ink" width="69" height="24"></div>
+    </header>
+
+    <main class="well">
+      <!-- The picture. The .still layer is the picture at rest; well.js draws the moving one on the canvas above it. -->
+      <div class="art" aria-hidden="true">
+        <div class="still">
+          <div class="u u7"></div><div class="u u7i"></div>
+          <div class="u u6"></div><div class="u u6i"></div>
+          <div class="u u5"></div><div class="u u5i"></div>
+          <div class="u u4"></div><div class="u u4i"></div>
+          <div class="u u3"></div><div class="u u3i"></div>
+          <div class="u u2"></div><div class="u u2i"></div>
+          <div class="u u1"></div><div class="u u1i"></div>
+          <div class="u u0" data-uv="wall"></div><div class="u u0i" data-uv="well"></div>
+          <div class="pearl" data-uv="pearl"><svg viewBox="0 0 100 100"><defs><radialGradient id="pbpearl1" cx="37%" cy="31%" r="82%" fx="31%" fy="23%"><stop offset="0" stop-color="#E2D7FF"/><stop offset="0.13" stop-color="#B9A2FF"/><stop offset="0.34" stop-color="#8552FC"/><stop offset="0.58" stop-color="#5826E2"/><stop offset="0.80" stop-color="#3114A8"/><stop offset="1" stop-color="#170961"/></radialGradient><radialGradient id="prpearl1" cx="76%" cy="88%" r="38%"><stop offset="0" stop-color="#6A9BFF" stop-opacity="0.62"/><stop offset="1" stop-color="#6A9BFF" stop-opacity="0"/></radialGradient><radialGradient id="phpearl1" cx="32%" cy="24%" r="15%"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="0.28" stop-color="#FFFFFF" stop-opacity="0.72"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><radialGradient id="pepearl1" cx="50%" cy="50%" r="50%"><stop offset="0.80" stop-color="#0E0540" stop-opacity="0"/><stop offset="1" stop-color="#0E0540" stop-opacity="0.34"/></radialGradient></defs><circle cx="50" cy="50" r="50" fill="url(#pbpearl1)"/><circle cx="50" cy="50" r="50" fill="url(#prpearl1)"/><circle cx="50" cy="50" r="50" fill="url(#pepearl1)"/><circle cx="50" cy="50" r="50" fill="url(#phpearl1)"/></svg></div>
+        </div>
+        <canvas></canvas>
+      </div>
+      <div class="frame" aria-hidden="true"></div>
+
+      <div class="hero">
+        <h1 class="rise">Ink-native <em>store of value</em></h1>
+        <!-- These two have nowhere to go yet: set href to the app and the docs. -->
+        <div class="actions rise rise-late"><a class="btn btn-primary" href="#">Start mining</a><a class="btn btn-ghost" href="#">Read the docs</a></div>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <div class="slogan">Mined, <em>not printed.</em></div>
+      <!-- Not linked yet either: the docs and the X profile. -->
+      <nav class="links" aria-label="Links"><a href="#">Docs</a><a href="#" aria-label="X"><img src="/assets/x-logo.svg" alt="" width="15" height="15"></a></nav>
+    </footer>
+
+  </div>
+</body>
+</html>
