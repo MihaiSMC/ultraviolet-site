@@ -27,7 +27,11 @@ server, not as a file.
 ## Deploy
 
 It runs on Render as a static site: publish directory `public`, nothing to build.
-Every push to `main` deploys.
+Live at https://ultraviolet-site.onrender.com.
+
+Render reads this repository as a public one, without its GitHub app, so a push does not deploy
+by itself: start a deploy from the service's page in Render (Manual Deploy). To have every push
+to `main` deploy, give the Render GitHub app access to this repository and turn Auto-Deploy on.
 
 ## Still to fill in
 
