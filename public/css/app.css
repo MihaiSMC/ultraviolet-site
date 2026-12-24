@@ -1,0 +1,119 @@
+/* Ultraviolet app: the Mine screen. Nearly all of the look is set on the elements themselves by app.js;
+   this file holds the fonts, the states a style attribute cannot express (hover, press, focus),
+   the animations, and the sizes of the phone layout, which follow the height the browser leaves. */
+
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/newsreader-app.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("/fonts/hanken-grotesk-latin.woff2") format("woff2");
+}
+
+html { background: #120C24; }
+body { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body{margin:0;background:#120C24}
+a{transition:opacity .15s ease}
+@media (hover: hover){a:hover{opacity:.82}}
+button{font:inherit;color:inherit;background:transparent;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+input{font:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid #CBBEFF;outline-offset:2px}
+input:focus{outline:none}
+[data-field]{transition:box-shadow .15s ease}
+[data-field]:focus-within{box-shadow:inset 0 0 0 1.5px #CBBEFF!important}
+[data-tile]{transition:transform .12s ease,background-color .25s ease,box-shadow .15s ease,opacity .3s ease}
+@media (hover: hover){[data-tile]:hover{box-shadow:inset 0 0 0 1px rgba(203,190,255,0.46)}}
+[data-tile]:active{transform:scale(.975)}
+[data-press]{transition:transform .1s ease,background-color .15s ease,opacity .2s ease}
+@media (hover: hover){[data-press]:hover{background-color:rgba(203,190,255,0.1)}}
+[data-press]:active{transform:scale(.97)}
+[data-pill]>span{transition:transform .1s ease,background-color .15s ease}
+@media (hover: hover){[data-pill]:hover>span{background-color:rgba(203,190,255,0.1)}}
+[data-pill]:active>span{transform:scale(.97)}
+[data-cta]{transition:transform .1s ease,background-color .2s ease,color .2s ease,box-shadow .2s ease}
+[data-cta]:active{transform:scale(.985)}
+[aria-disabled="true"]{cursor:default}
+[aria-disabled="true"]:active{transform:none}
+[data-press][aria-disabled="true"]:hover{background-color:transparent}
+@keyframes uvrise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes uvinA{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes uvinB{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes uvpulse{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes uvbumpA{0%{opacity:0}18%{opacity:.3}100%{opacity:0}}
+@keyframes uvbumpB{0%{opacity:0}18%{opacity:.3}100%{opacity:0}}
+@keyframes uvwave{0%{opacity:0}30%{opacity:.4}100%{opacity:0}}
+@keyframes uvpend{0%,100%{opacity:0}50%{opacity:.16}}
+@keyframes uvscan{0%,100%{opacity:.5}50%{opacity:1;background-color:#CBBEFF}}
+@keyframes uvdrop{from{transform:translateY(-260%)}to{transform:none}}
+@keyframes uvpop{from{transform:scale(.5);opacity:0}to{transform:none;opacity:1}}
+@keyframes uvspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button, a { touch-action: manipulation; }
+button { -webkit-appearance: none; appearance: none; -webkit-user-select: none; user-select: none; }
+input { -webkit-appearance: none; appearance: none; border-radius: 0; }
+a:not([href]) { cursor: default; }
+a:not([href]):hover { opacity: 1; }
+.wait { box-sizing: border-box; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; color: rgba(247,244,255,0.74); font: 15px/1.5 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif; text-align: center; }
+.wait a { color: #CBBEFF; }
+@media (max-width: 1319.98px) { .wide-only { display: none; } }
+
+/* ---- the phone layout ----
+   --h is the height the browser gives the page with its bars showing. Everything but the grid has a set
+   height (--fixed), and the 25 tiles share what is left (--t each). On a tall screen the layout is the
+   whole design; on a shorter one the quick picks and the label over the amount step aside. */
+.ph {
+  --h: 100vh;
+  --fixed: 442px;
+  --t: clamp(40px, calc((var(--h) - var(--fixed) - env(safe-area-inset-bottom, 0px)) / 5), max(60px, min(13vw, 84px)));
+  --clock: 44px;
+  --clock-h: 38px;
+  --body: 138px;
+  min-height: var(--h);
+}
+@supports (height: 100svh) { .ph { --h: 100svh; } }
+.ph-head { height: 44px; }
+.ph-round { padding: 0 16px; }
+.ph-top { height: 18px; }
+.ph-demo { height: 18px; font-size: 11px; }
+.ph-mid { margin-top: 2px; }
+.ph-clock { height: var(--clock-h); }
+.ph-digits { font-size: var(--clock); line-height: var(--clock-h); }
+.ph-clockbar { height: calc(var(--clock-h) - 6px); margin-top: 4px; }
+.ph-ruler { margin-top: 7px; }
+.ph-status { margin-top: 5px; }
+.ph-grid { padding: 6px 16px 0; }
+.ph-picks > button > span { padding: 0 clamp(8px, 2.9vw, 12px) !important; font-size: clamp(12px, 3.3vw, 13px) !important; }
+.ph-sheet { margin: 8px 8px 4px; padding: 7px 12px; }
+.ph-note { margin: 4px 0 0; }
+.ph-body { height: var(--body); }
+.ph-field { margin-top: 10px; }
+.ph-cta { margin-top: 8px; }
+.ph-tabs { padding: 2px 6px calc(2px + env(safe-area-inset-bottom, 0px)); }
+.ph-tabs a { min-height: 46px; }
+@media (max-height: 774.98px) { .ph .tall { display: none !important; } }
+@media (max-width: 349.98px) { .ph .unit { display: none !important; } }
+@media (min-height: 775px) {
+  .ph { --fixed: 556px; --clock: 54px; --clock-h: 46px; --body: 168px; }
+  .ph .short { display: none !important; }
+  .ph-head { height: 52px; }
+  .ph-round { padding-top: 6px; }
+  .ph-top { height: 20px; }
+  .ph-demo { height: 20px; font-size: 11.5px; }
+  .ph-mid { margin-top: 4px; }
+  .ph-ruler { margin-top: 10px; }
+  .ph-status { margin-top: 8px; }
+  .ph-grid { padding-top: 8px; }
+  .ph-sheet { margin: 0 8px 6px; padding: 10px 12px; }
+  .ph-note { margin-top: 6px; }
+  .ph-field { margin-top: 6px; }
+  .ph-cta { margin-top: 10px; }
+  .ph-tabs { padding: 2px 6px calc(4px + env(safe-area-inset-bottom, 0px)); }
+  .ph-tabs a { min-height: 52px; }
+}
