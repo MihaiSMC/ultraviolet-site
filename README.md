@@ -1,6 +1,7 @@
 # Ultraviolet site
 
-The landing page for Ultraviolet, the Ink-native store of value, and a demo of the app's Mine screen.
+The landing page for Ultraviolet, the Ink-native store of value, and a demo of the app: Mine, Overview,
+Stake, Reserve and Trade.
 Static files only: there is no build step and nothing to install.
 
 ## Files
@@ -11,9 +12,11 @@ public/
   css/site.css          its styles; the sizes hang off a few variables at the top
   js/well.js            the moving picture in the hero, drawn on a canvas
 
-  app/index.html        the app: the Mine screen (a demo, see below)
-  css/app.css           fonts, hover and press states, animations, and the phone layout's sizes
-  js/app.js             the screen itself: its markup, and a simulated round
+  app/index.html        the app (a demo, see below): Mine
+  app/overview/, app/stake/, app/reserve/, app/trade/
+                        the other four screens, each an index.html that loads the same app
+  css/app.css           fonts, hover and press states, animations, and the phone layouts' sizes
+  js/app.js             the five screens: their markup, and the simulation behind them
   js/vendor/            Preact, the small library app.js draws with, and its licence
 
   assets/               our logo, the social card, the Ink, X and ETH marks
@@ -34,6 +37,7 @@ from the site root, so open them through a server, not as files.
 
 It runs on Render as a static site: publish directory `public`, nothing to build.
 Live at https://ultraviolet-site.onrender.com, the app at https://ultraviolet-site.onrender.com/app/.
+The app's other screens are real folders, so their addresses work without any rewrite rule.
 
 Render reads this repository as a public one, without its GitHub app, so a push does not deploy
 by itself: start a deploy from the service's page in Render (Manual Deploy). To have every push
@@ -41,23 +45,33 @@ to `main` deploy, give the Render GitHub app access to this repository and turn 
 
 ## The app is a demo
 
-`/app/` is the designed Mine screen, working, with nothing behind it yet:
+`/app/` is the five designed screens, working, with nothing behind them yet:
 
-- **Everything is simulated.** The rounds, the other miners, the balances, the wallet and every
-  action (deploy, auto-miner, withdraw, claim) happen in the page only. Nothing touches a wallet
-  or the chain. The screen says so: a "Demo" mark sits in the top bar (and by the round number on
-  a phone), the page title ends in "(demo)", and search engines are asked not to list it.
-- **Take the mark off only when it is real.** When the page talks to a wallet and the contracts,
-  remove the "Demo" mark and the `noindex` tag in `app/index.html`. Not before.
-- **One page, two layouts.** Up to 739px wide it draws the phone layout, which fills one screen
-  and gives the grid whatever height the browser leaves; wider than that, the page layout.
-  The sizes for the phone layout are at the end of `css/app.css`.
+- **Everything is simulated.** The rounds, the other miners, the price and the trades, the
+  protocol's buys, the balances, the wallet and every action (deploy, auto-miner, withdraw, claim,
+  stake, unstake, swap) happen in the page only. Nothing touches a wallet or the chain. Each screen
+  says so: a "Demo" mark sits in the top bar (at the top of the screen on a phone), the page titles
+  end in "(demo)", and search engines are asked not to list the pages.
+- **The figures are made up, but they agree with each other.** Supply, burned UV, protocol ETH,
+  bids and staking rewards follow the fee rules of the spec from one simulated history. Four of
+  them stand in for things the spec leaves open: the size and timing of the protocol's buys, how
+  bids split across the four bands, supply (shown as mined minus burned) and the pool's depth.
+- **Take the mark off only when it is real.** When the pages talk to a wallet and the contracts,
+  remove the "Demo" mark and the `noindex` tag in each `index.html` under `app/`. Not before.
+- **Five addresses, one app.** `/app/` is Mine; `/app/overview/`, `/app/stake/`, `/app/reserve/`
+  and `/app/trade/` are the others. Each address loads the same `app.js`, which draws the screen
+  for the address. Links between the screens change the address without loading the page again,
+  so the simulation carries on; loading a page afresh starts it over.
+- **Two layouts.** Up to 739px wide the app draws the phone layouts, which fill one screen: Mine
+  gives the grid whatever height the browser leaves, and the other screens scroll in the middle
+  with the actions and the tabs fixed under the thumb. Wider than that, the page layouts.
+  The sizes for the phone layouts are at the end of `css/app.css`.
 - **`js/app.js` is generated** from the design source, the same markup and logic as the design
   boards. Do not edit it by hand: change the design source and build again. The part worth
-  reading is the class `Round` near the end: the model of a round and what each control does.
-  That is the part real wallet and contract calls will replace.
-- Overview, Stake, Reserve, Trade and "How the draw is verified" are shown but not built yet:
-  they are inert.
+  reading is the class `Sim` near the end: the model of the round, the pool, the protocol's ETH
+  and one wallet, and what each control does. That is the part real wallet and contract calls
+  will replace.
+- "How the draw is verified" on Mine is shown but goes nowhere yet.
 
 ## Still to fill in
 
@@ -65,15 +79,15 @@ to `main` deploy, give the Render GitHub app access to this repository and turn 
   Put the real addresses in `public/index.html`. (`Start mining` opens the app.)
 - The "Built on Ink" badge is not a link.
 - The social tags in `index.html` (`canonical`, `og:url`, `og:image`, `twitter:image`) and the
-  `canonical` in `app/index.html` carry the Render address. Change them when the site moves to
-  its own domain.
+  `canonical` in each `index.html` under `app/` carry the Render address. Change them when the
+  site moves to its own domain.
 
 ## Notes
 
 - **Motion.** `well.js` draws on a canvas over a still version of the same picture. Visitors
   who ask their system to reduce motion, or who have scripts switched off, get the still picture.
-  In the app, nothing moves by itself for visitors who ask for reduced motion: the round stands
-  still and actions take effect at once.
+  In the app, nothing moves by itself for visitors who ask for reduced motion: the round, the
+  price and the protocol's clock stand still and actions take effect at once.
 - **Fonts.** All are cut down to the Latin set and to what the pages use: Newsreader regular
   and italic and Hanken Grotesk 400 to 500 for the landing page; for the app, Newsreader regular
   with its whole optical-size range (`newsreader-app.woff2`), so small numerals keep their

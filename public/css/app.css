@@ -1,6 +1,6 @@
-/* Ultraviolet app: the Mine screen. Nearly all of the look is set on the elements themselves by app.js;
+/* Ultraviolet app. Nearly all of the look is set on the elements themselves by app.js;
    this file holds the fonts, the states a style attribute cannot express (hover, press, focus),
-   the animations, and the sizes of the phone layout, which follow the height the browser leaves. */
+   the animations, and the sizes of the phone layouts, which follow the height the browser leaves. */
 
 @font-face {
   font-family: "Newsreader";
@@ -54,6 +54,23 @@ input:focus{outline:none}
 @keyframes uvdrop{from{transform:translateY(-260%)}to{transform:none}}
 @keyframes uvpop{from{transform:scale(.5);opacity:0}to{transform:none;opacity:1}}
 @keyframes uvspin{to{transform:rotate(360deg)}}
+input::placeholder{color:rgba(247,244,255,0.58);opacity:1}
+[data-plot]:focus-visible{outline-offset:-2px}
+[data-scroll]{scrollbar-width:none}
+[data-scroll]::-webkit-scrollbar{display:none}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom-color:transparent}
+.t tbody th,.t tbody td{transition:background-color .15s ease}
+@media (hover: hover){.t tbody tr:hover th,.t tbody tr:hover td{background-color:rgba(203,190,255,0.05)}}
+@keyframes uvtickA{from{color:#CBBEFF}}
+@keyframes uvtickB{from{color:#CBBEFF}}
+@keyframes uvrowA{from{opacity:0;transform:translateY(-8px)}}
+@keyframes uvrowB{from{opacity:0;transform:translateY(-8px)}}
+@keyframes uvwipeA{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes uvwipeB{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes uvdotA{from{opacity:0;transform:scale(.4)}}
+@keyframes uvdotB{from{opacity:0;transform:scale(.4)}}
+@keyframes uvgrow{from{transform:scaleY(0)}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 button, a { touch-action: manipulation; }
 button { -webkit-appearance: none; appearance: none; -webkit-user-select: none; user-select: none; }
@@ -63,6 +80,13 @@ a:not([href]):hover { opacity: 1; }
 .wait { box-sizing: border-box; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; color: rgba(247,244,255,0.74); font: 15px/1.5 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif; text-align: center; }
 .wait a { color: #CBBEFF; }
 @media (max-width: 1319.98px) { .wide-only { display: none; } }
+
+/* ---- the phone layout of Overview, Stake, Reserve and Trade ----
+   One screen high: the middle scrolls, the actions and the tabs stay under the thumb. */
+.ph2 { height: 100vh; }
+@supports (height: 100svh) { .ph2 { height: 100svh; } }
+.ph2 > main { -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+.ph2 > nav { padding-bottom: calc(4px + env(safe-area-inset-bottom, 0px)) !important; }
 
 /* ---- the phone layout ----
    --h is the height the browser gives the page with its bars showing. Everything but the grid has a set
