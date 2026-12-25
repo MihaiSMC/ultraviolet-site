@@ -4,23 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Mine | Ultraviolet (demo)</title>
-  <meta name="description" content="A demo of the Ultraviolet app, with simulated data. Nothing here touches a wallet or the chain.">
+  <meta name="description" content="A preview of the Ultraviolet app. The rounds and figures are simulated; connecting a wallet is real, and nothing can be sent from it.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#120C24">
   <meta name="color-scheme" content="dark">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/fonts/newsreader-app.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/app.css?v=ce8ec0b81e">
+  <link rel="stylesheet" href="/css/app.css?v=ef546a2638">
   <link rel="canonical" href="https://ultraviolet-site.onrender.com/app/">
   <script src="/js/vendor/preact.min.js" defer></script>
-  <script src="/js/app.js?v=ce8ec0b81e" defer></script>
+  <script src="/js/app.js?v=ef546a2638" defer></script>
 </head>
 <body>
-  <!-- app.js draws the whole screen in here. It is a demo: the rounds, the pool, the balances and the wallet are simulated. -->
+  <!-- app.js draws the whole screen in here. The rounds, the pool and the protocol's figures are simulated; connecting a wallet is real and read-only. -->
   <div id="app"><noscript><p class="wait">This demo of the Ultraviolet app needs JavaScript. <a href="/">Back to the home page</a></p></noscript></div>
 </body>
 </html>
