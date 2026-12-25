@@ -6725,7 +6725,10 @@ h.closeModal = upd(() => this.shut());
 h.stepGo = upd((x) => { if (x.step === 'network' || x.step === 'manual') this.switchInk(); else if (x.step !== 'switching' && x.step !== 'opening') this.choose(this.picked); });
 h.stepAlt = upd((x) => {
 this.wantFocus = true;
-if (x.step === 'network' || x.step === 'manual') this.shut(); else if (x.step === 'switching') x.step = 'network'; else { x.conn = ''; x.modal = 'wallets'; x.step = ''; }
+if (x.step === 'network') this.shut(); else if (x.step === 'switching') x.step = 'network';
+// a wallet that cannot get to Ink is let go, and the list of wallets comes back (the keyboard stays in the dialog)
+else if (x.step === 'manual') { const keep = this.backTo; this.backTo = null; this.leave(); this.backTo = keep; x.modal = 'wallets'; x.step = ''; }
+else { x.conn = ''; x.modal = 'wallets'; x.step = ''; }
 });
 h.switchNet = (e) => { const x = this.model(); if (x.connected && x.net !== 'ink' && x.modal !== 'step') { open(x, 'step', 'network'); from(e); } this.paint(); };
 h.useDemo = upd(() => this.choose(this.demoWallet()));
@@ -6759,7 +6762,7 @@ missing: { head: pn + ' was not found', text: 'It is not installed in this brows
 scan: { head: 'Scan with your phone', text: 'Open a wallet on your phone and scan the code.', side: 'Back to the wallets', back: true, scan: true },
 network: { title: 'One more step', head: 'Switch to Ink', text: held + ' is on another network. Ultraviolet runs on Ink.', main: 'Switch to Ink', side: 'Not now', ink: true },
 switching: { title: 'One more step', head: 'Switch to Ink', text: 'Approve the switch in ' + held + '.', main: 'Waiting for ' + held, side: 'Cancel', ink: true, wait: true },
-manual: { title: 'One more step', head: 'Switch to Ink in the wallet', text: held + ' could not switch from here. Choose Ink, chain ID 57073, in the wallet itself.', main: 'Try again', side: 'Not now', ink: true }
+manual: { title: 'One more step', head: 'Switch to Ink in the wallet', text: held + ' could not switch from here. Choose Ink, chain ID 57073, in the wallet itself. If it does not offer Ink, connect another wallet.', main: 'Try again', side: 'Use another wallet', ink: true }
 }[m.step] || {};
 const stepIcon = S.ink || S.scan ? '' : m.pickIcon;
 if (!m.modal) this.wantFocus = false;
