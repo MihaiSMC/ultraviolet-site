@@ -5683,7 +5683,9 @@ const info = d.info || {};
 const name = String(info.name || '').replace(/\s+/g, ' ').trim().slice(0, 28) || 'Browser wallet', id = String(info.rdns || info.uuid || name).slice(0, 120);
 if (this.found.some((w) => w.id === id || w.provider === d.provider)) return;
 // the icon is shown as a picture and only if it is one: an image carried in the announcement itself
-const icon = typeof info.icon === 'string' && info.icon.length < 262144 && /^data:image\/(png|jpeg|gif|webp|svg\+xml)[;,]/i.test(info.icon) ? info.icon : '';
+// (some wallets put white space in front of theirs)
+const raw = typeof info.icon === 'string' ? info.icon.trim() : '';
+const icon = raw.length < 262144 && /^data:image\/(png|jpeg|gif|webp|svg\+xml)[;,]/i.test(raw) ? raw : '';
 // a wallet that announces itself replaces the stand-in made from window.ethereum
 this.found = this.found.filter((w) => w.id !== 'window.ethereum' || this.live === w);
 this.found.push({ id, name, letter: name.charAt(0).toUpperCase(), icon, tag: 'Detected', real: true, provider: d.provider });
