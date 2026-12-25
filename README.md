@@ -56,6 +56,12 @@ to `main` deploy, give the Render GitHub app access to this repository and turn 
   bids and staking rewards follow the fee rules of the spec from one simulated history. Four of
   them stand in for things the spec leaves open: the size and timing of the protocol's buys, how
   bids split across the four bands, supply (shown as mined minus burned) and the pool's depth.
+- **Connecting a wallet is simulated as well.** The four wallets in the picker stand for the four
+  things that can happen: Kraken Wallet connects on Ink, MetaMask connects on another network and
+  is asked to switch, Rabby is not installed, WalletConnect shows where a QR code goes. The letter
+  tiles are placeholders: in the real app each wallet supplies its own icon. The account menu's
+  address is made up, and "View on the explorer" goes nowhere yet. A "Request declined" step and a
+  "Cannot reach Ink" notice are built but nothing in the demo leads to them.
 - **Take the mark off only when it is real.** When the pages talk to a wallet and the contracts,
   remove the "Demo" mark and the `noindex` tag in each `index.html` under `app/`. Not before.
 - **Five addresses, one app.** `/app/` is Mine; `/app/overview/`, `/app/stake/`, `/app/reserve/`
@@ -71,7 +77,8 @@ to `main` deploy, give the Render GitHub app access to this repository and turn 
   reading is the class `Sim` near the end: the model of the round, the pool, the protocol's ETH
   and one wallet, and what each control does. That is the part real wallet and contract calls
   will replace.
-- "How the draw is verified" on Mine is shown but goes nowhere yet.
+- "How the draw is verified" on Mine and "View on the explorer" in the account menu are shown
+  but go nowhere yet.
 
 ## Still to fill in
 
