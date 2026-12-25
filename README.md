@@ -1,7 +1,7 @@
 # Ultraviolet site
 
-The landing page for Ultraviolet, the Ink-native store of value, and a preview of the app: Mine, Overview,
-Stake, Reserve and Trade. In the app the protocol is simulated and the wallet connection is real.
+The landing page for Ultraviolet, the Ink-native store of value, a preview of the app (Mine, Overview,
+Stake, Reserve and Trade) and the docs. In the app the protocol is simulated and the wallet connection is real.
 Static files only: there is no build step and nothing to install.
 
 ## Files
@@ -9,12 +9,14 @@ Static files only: there is no build step and nothing to install.
 ```
 public/
   index.html            the landing page
-  css/site.css          its styles; the sizes hang off a few variables at the top
+  css/site.css          its styles, and the not-found page's; the sizes hang off a few variables at the top
   js/well.js            the moving picture in the hero, drawn on a canvas
 
   app/index.html        the app (a preview, see below): Mine
   app/overview/, app/stake/, app/reserve/, app/trade/
                         the other four screens, each an index.html that loads the same app
+  docs/index.html       the docs: eleven short pages, drawn by the same app
+  404.html              the page Render serves for an address that is not there
   css/app.css           fonts, hover and press states, animations, and the phone layouts' sizes
   js/app.js             the five screens: their markup, the simulation behind them, the wallet connection
   js/vendor/            Preact, the small library app.js draws with, and its licence
@@ -30,14 +32,17 @@ public/
 python3 -m http.server 8000 -d public
 ```
 
-Then open http://localhost:8000 (the app is at http://localhost:8000/app/). The pages use paths
-from the site root, so open them through a server, not as files.
+Then open http://localhost:8000 (the app is at http://localhost:8000/app/, the docs at
+http://localhost:8000/docs/). The pages use paths from the site root, so open them through a server,
+not as files. This little server has its own plain page for a missing address; Render shows `404.html`.
 
 ## Deploy
 
 It runs on Render as a static site: publish directory `public`, nothing to build.
-Live at https://ultraviolet-site.onrender.com, the app at https://ultraviolet-site.onrender.com/app/.
-The app's other screens are real folders, so their addresses work without any rewrite rule.
+Live at https://ultraviolet-site.onrender.com, the app at https://ultraviolet-site.onrender.com/app/,
+the docs at https://ultraviolet-site.onrender.com/docs/.
+The app's other screens and the docs are real folders, so their addresses work without any rewrite
+rule. For any other address Render serves `public/404.html`.
 
 Render reads this repository as a public one, without its GitHub app, so a push does not deploy
 by itself: start a deploy from the service's page in Render (Manual Deploy). To have every push
@@ -87,26 +92,59 @@ to `main` deploy, give the Render GitHub app access to this repository and turn 
   Contract reads and transactions replace it; the class `Wired` after it (the wallet connection)
   stays. Remove the "Demo" mark and the `noindex` tag in each `index.html` under `app/` then, not
   before.
-- **Five addresses, one app.** `/app/` is Mine; `/app/overview/`, `/app/stake/`, `/app/reserve/`
-  and `/app/trade/` are the others. Each address loads the same `app.js`, which draws the screen
-  for the address. Links between the screens change the address without loading the page again,
-  so the simulation carries on; loading a page afresh starts it over.
+- **Six addresses, one app.** `/app/` is Mine; `/app/overview/`, `/app/stake/`, `/app/reserve/`
+  and `/app/trade/` are the other screens; `/docs/` is the docs. Each address loads the same
+  `app.js`, which draws the screen for the address. Links between them change the address without
+  loading the page again, so the simulation carries on; loading a page afresh starts it over.
 - **Two layouts.** Up to 739px wide the app draws the phone layouts, which fill one screen: Mine
   gives the grid whatever height the browser leaves, and the other screens scroll in the middle
   with the actions and the tabs fixed under the thumb. Wider than that, the page layouts.
   The sizes for the phone layouts are at the end of `css/app.css`.
 - **`js/app.js` is generated** from the design source, the same markup and logic as the design
   boards. Do not edit it by hand: change the design source and build again.
-- "How the draw is verified" on Mine is shown but goes nowhere yet.
+
+## The docs
+
+`/docs/` is eleven short pages inside the app: Overview, A round, Rewards, Jackpot, The draw, Fees,
+Reserve, Staking, Supply, Trading, Fixed rules. One page shows at a time; the list on the left (a
+row to swipe on a phone) and the buttons at the foot of each page move between them.
+
+- **Each page has an address**: `/docs/#fees`, `/docs/#draw` and so on (`/docs/` is the first).
+  Turning a page adds to the browser's history, so Back works and a page can be linked to. "How
+  the draw is verified" on Mine opens `/docs/#draw`.
+- **The words come from the protocol spec** and say nothing it does not. Nothing in them says how
+  the token launches: that is not written anywhere on this site.
+- **What is not final is marked.** The first page says the protocol is not live. Notes in Reserve
+  and Trading name what is not set yet, and the table under "Every number" in Fixed rules marks
+  three rows "Not final": the team fee, the size and timing of the protocol's buys, and how the fee
+  falls in the launch window. When one is decided, change its row and its note.
+- **"Contracts" at the end of Fixed rules** says there are none yet. List their addresses there
+  when they are on Ink.
+- Like the app's pages, the docs ask search engines not to list them (`noindex` in
+  `docs/index.html`). Remove that line when you want them found.
+
+## The jackpot
+
+On Mine, a round has a 1-in-500 chance of paying the jackpot to the winning tile, as the spec says,
+and the simulation plays it at those odds. When it hits, the winning tile opens into a plate over
+the grid: a frame of ticks turns into place, the drop falls into the well, the pot rolls up in
+numerals, and a line says who it went to and what your share is. It closes by itself, or with its
+Close button. Visitors who ask for reduced motion get the plate with nothing moving.
+
+- **Seeing one.** At 1 in 500 almost nobody would, so the Jackpot page of the docs has a button,
+  "See one in the demo". It opens Mine with the round on screen set to hit, cut to its last twelve
+  seconds; the line under the grid says so ("Demo: this round is set to hit the jackpot"). That
+  button belongs to the demo: remove it, and `armJackpot` in `js/app.js`, with the simulation.
+- An empty winning tile has nobody to pay: its UV joins the pot and the jackpot does not hit.
 
 ## Still to fill in
 
-- `Read the docs`, `Docs` and the X icon on the landing page have `href="#"` and go nowhere yet.
-  Put the real addresses in `public/index.html`. (`Start mining` opens the app.)
+- The X icon on the landing page has `href="#"` and goes nowhere yet. Put the real address in
+  `public/index.html`. (`Start mining` opens the app; `Read the docs` and `Docs` open the docs.)
 - The "Built on Ink" badge is not a link.
 - The social tags in `index.html` (`canonical`, `og:url`, `og:image`, `twitter:image`) and the
-  `canonical` in each `index.html` under `app/` carry the Render address. Change them when the
-  site moves to its own domain.
+  `canonical` in each `index.html` under `app/` and in `docs/index.html` carry the Render address.
+  Change them when the site moves to its own domain.
 
 ## Notes
 

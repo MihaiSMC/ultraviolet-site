@@ -76,6 +76,12 @@ input::placeholder{color:rgba(247,244,255,0.58);opacity:1}
 @keyframes uvsheet{from{transform:translateY(100%)}}
 @keyframes uvtoastA{0%{opacity:0;transform:translateY(8px)}4%{opacity:1;transform:none}94%{opacity:1}100%{opacity:0}}
 @keyframes uvtoastB{0%{opacity:0;transform:translateY(8px)}4%{opacity:1;transform:none}94%{opacity:1}100%{opacity:0}}
+@keyframes uvjack{0%{opacity:0}30%{opacity:.55}100%{opacity:0}}
+@keyframes uvlap{0%{background-color:rgba(203,190,255,0.2)}35%{background-color:#F7F4FF}}
+@keyframes uvplate{from{opacity:0;transform:scale(.2)}}
+@keyframes uvroll{from{transform:translateY(0)}}
+@keyframes uvfall{0%{opacity:0;transform:translateY(-240%)}30%{opacity:1}}
+@keyframes uvbezel{from{stroke-dashoffset:16;stroke:rgba(203,190,255,0.12)}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 button, a { touch-action: manipulation; }
 button { -webkit-appearance: none; appearance: none; -webkit-user-select: none; user-select: none; }
@@ -85,6 +91,8 @@ a:not([href]):hover { opacity: 1; }
 .wait { box-sizing: border-box; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; color: rgba(247,244,255,0.74); font: 15px/1.5 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif; text-align: center; }
 .wait a { color: #CBBEFF; }
 @media (max-width: 1319.98px) { .wide-only { display: none; } }
+/* the smallest phones have no room for the way to the docs beside the wallet */
+@media (max-width: 359.98px) { .ph-docs { display: none !important; } }
 
 /* ---- the phone layout of Overview, Stake, Reserve and Trade ----
    One screen high: the middle scrolls, the actions and the tabs stay under the thumb. */

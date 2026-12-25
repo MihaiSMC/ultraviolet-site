@@ -221,3 +221,48 @@ a:focus-visible { outline: 2px solid var(--lavender); outline-offset: 3px; borde
      picture shows after a moment. */
   .still { visibility: hidden; animation: show 0s linear 3.5s forwards; }
 }
+
+/* ---- the page for an address that is not there (404.html) ---- */
+.lost {
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 32px 0 44px;
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 1px rgba(203, 190, 255, 0.14);
+  text-align: center;
+}
+.lost-tile {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 148px;
+  height: 148px;
+  margin-bottom: 6px;
+  padding: 14px;
+  border: 1px solid rgba(203, 190, 255, 0.26);
+  border-radius: 18px;
+  background: #150F2B;
+  text-align: left;
+}
+.lost-no { font-size: 13px; font-weight: 500; letter-spacing: 0.02em; color: rgba(247, 244, 255, 0.58); }
+.lost-eth { margin-top: auto; font-family: var(--serif); font-size: 34px; line-height: 1; color: rgba(247, 244, 255, 0.58); }
+.lost-who { margin-top: 9px; font-size: 12.5px; line-height: 16px; color: rgba(247, 244, 255, 0.58); }
+.lost h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(40px, min(6vw, calc(var(--vh) * 9)), 84px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+.lost h1 em { font-style: italic; }
+.lost p { margin: 0 0 6px; font-size: 16.5px; line-height: 1.5; color: var(--soft); }
+.lost .actions { padding: 0 8px; }
